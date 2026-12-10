@@ -20,6 +20,23 @@ router.get('/', async (req, res) => {
     }
 });
 
+// GET /api/writeups/public-profile/:userId (public /profile/:id view without private email)
+router.get('/public-profile/:userId', async (req, res) => {
+    try {
+        const user = await User.findById(req.params.userId)
+            .select('-password -email')
+            .populate('watchlist');
+        if (!user) return res.status(404).json({ error: 'User not found' });
+
+        const writeups = user.role === 'Analyst' ? await Writeup.find({ analyst: user._id }).sort({ createdAt: -1 })
+            : [];
+
+            res.json({ user, writeups });
+    }catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // GET /api/writeups/:id (reads a write-up and increments views)
 router.get('/:id', async (req, res) => {
     try {
@@ -76,21 +93,5 @@ router.put('/:id', requireRole('Analyst'), async (req, res) => {
     }
 });
 
-// GET /api/writeups/public-profile/:userId (public /profile/:id view without private email)
-router.get('/public-profile/:userId', async (req, res) => {
-    try {
-        const user = await User.findById(req.params.userId)
-            .select('-password -email')
-            .populate('watchlist');
-        if (!user) return res.status(404).json({ error: 'User not found' });
-
-        const writeups = user.role === 'Analyst' ? await Writeup.find({ analyst: user._id }).sort({ createdAt: -1 })
-            : [];
-
-            res.json({ user, writeups });
-    }catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
 
 export default router;

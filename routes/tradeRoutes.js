@@ -15,7 +15,7 @@ function computeHoldings(trades) {
         }
         if (t.side === 'BUY') {
             holdings[t.symbol].shares += t.quantity;
-            holdongs[t.symbol].totalCost += t.quantity * t.priceAtExecution;
+            holdings[t.symbol].totalCost += t.quantity * t.priceAtExecution;
         } else {
             const avgCost =
             holdings[t.symbol].shares > 0 ? holdings[t.symbol].totalCost / holdings[t.symbol].shares : 0;
@@ -27,10 +27,10 @@ function computeHoldings(trades) {
 }
 
 // GET /api/trades/portfolio (logged-in investor's trades, holdings, and cash)
-router.get('/portfolio', requireRole('Investor'), async (requireRole, res) => {
+router.get('/portfolio', requireRole('Investor'), async (req, res) => {
     try {
         const [investor, trades] = await Promise.all([
-            Investor.findById(requireRole.session.userId).populate('watchlist'),
+            Investor.findById(res.session.userId).populate('watchlist'),
             Trade.find({ investor: req.session.userId }).sort({ createdAt: -1 }),
         ]);
 
@@ -57,7 +57,7 @@ router.post('/', requireRole('Investor'), async (req, res) => {
             return res.status(400).json({ error: `Valid symbol, side (BUY/SELL), and positive integer quantity required` });
         }
 
-        const ticker = symbol.toUpperCase().trim;
+        const ticker = symbol.toUpperCase().trim();
         const [quote, { localStock }, investor] = await Promise.all([
             getQuote(ticker),
             getCompanyProfileAndSyncStock(ticker),

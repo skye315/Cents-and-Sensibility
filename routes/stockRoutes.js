@@ -32,7 +32,7 @@ router.get('/search', async (req, res) => {
 
         res.json(enriched);
     } catch (err) {
-        res.status(500)._construct.json({ error: err.message });
+        res.status(500).json({ error: err.message });
     }
 });
 
@@ -85,12 +85,12 @@ router.get('/:symbol', async (req, res) => {
 
         let isWatching = false;
         if (req.session?.role === 'Investor') {
-            const investor = await Investor.findById(req.sesion.userId);
+            const investor = await Investor.findById(req.session.userId);
             isWatching = investor?.watchlist?.some((id) => id.equals(localStock._id)) || false;
         }
 
         res.json({
-            sock: llocalStock,
+            stock: localStock,
             profile,
             quote,
             writeups,

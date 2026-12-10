@@ -48,7 +48,7 @@ router.post('/register', async (req, res) => {
         req.session.userId = newUser._id.toString();
         req.session.role = newUser.role;
 
-        res.status(201).json(sanitizeUser(newUser));
+        res.status(201).json(stripPassword(newUser));
     } catch (err) {
         res.status(500).json({ error: err.message});
     }
@@ -78,7 +78,7 @@ router.post('/login', async (req, res) => {
 
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
-    req.session.destory((err) => {
+    req.session.destroy((err) => {
         if (err) return res.status(500).json({ error: 'Failed to log out' });
         res.clearCookie('connect.sid');
         res.json({ message: 'Logged out' });
