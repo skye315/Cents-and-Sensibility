@@ -4,11 +4,11 @@ const FINNHUB_BASE_URL = 'https://finnhub.io/api/v1';
 
 //In-memory cache for stock data
 const quoteCache = new Map();
-const QUOTE_TTL_MS = 45 * 1000; // TODO: ???? does this mean ?????
+const QUOTE_TTL_MS = 45 * 1000;
 
 async function fetchFinnhub(endpoint, params = {}) {
     const url = new URL(`${FINNHUB_BASE_URL}${endpoint}`);
-    url.searchParams.append('token', API_KEY);
+    url.searchParams.append('token', process.env.FINNHUB_API_KEY);
     Object.entries(params).forEach(([key, val]) => url.searchParams.set(key, val));
 
     const response = await fetch(url.toString());
@@ -28,6 +28,7 @@ export async function searchSymbols(query) {
         .map((item) => ({
             symbol: item.symbol,
             description: item.description,
+            type: item.type,
         }));
 }
 

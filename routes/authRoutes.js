@@ -1,5 +1,5 @@
 import express from "express";
-import bcrypt from "bcryptjs"; //TODO: what is this ????
+import bcrypt from "bcryptjs"; 
 import { User, Investor, Analyst } from "../models/User.js";
 import { requireAuth } from "../middleware/authMiddleware.js";
 
@@ -91,12 +91,15 @@ router.get('/session', async (req, res)=> {
         if (!req.session?.userId) {
             return res.json({ user: null });
         }
-        const user = await User.findById(req.session.userId).populate('watchlist');
+        const user = await User.findById(req.session.userId);
         if (!user) {
             req.session.destroy(() => {});
             return res.json({ user: null });
         }
-        res.json({ user: stripPassword(user)});
+        if (user.role === 'Investor') {
+            await user.populate('watchlist');
+        }
+        res.json({ user: stripPassword(user) });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

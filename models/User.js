@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 
-const basicOptions = { // TODO: figure out what this is for ????
+const basicOptions = {
     discriminatorKey: 'role',
-    collectionL : 'users',
+    collection: 'users',
     timestamps: true,
 };
 
@@ -30,8 +30,8 @@ export const Investor = User.discriminator(
     new mongoose.Schema(
         {
             startingBalance: {type: Number, default: 10000},
-            cashBalance: {type: Number, default: 100000},
-            watchList: [{type: mongoose.Schema.Types.ObjectId, ref: 'Stock'}], //Many-to-many
+            cashBalance: {type: Number, default: 10000},
+            watchlist: [{type: mongoose.Schema.Types.ObjectId, ref: 'Stock'}], //Many-to-many
         })
 );
 
@@ -40,7 +40,7 @@ export const Analyst = User.discriminator(
     'Analyst',
     new mongoose.Schema(
         {
-            focusSecotrs: [{ type: String, trim: true }],
+            focusSectors: [{ type: String, trim: true }],
             bio: { type: String, default: '' },
             organization: { type: String, default: '' }, //School or organization
         })

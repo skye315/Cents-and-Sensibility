@@ -10,7 +10,7 @@ import writeupRoutes from './routes/writeupRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
-const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.send.RENDER);
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
 app.set('trust proxy', 1);
 
@@ -53,5 +53,5 @@ app.use('/api/writeups', writeupRoutes);
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
     console.log('Connected to MongoDB');
-    app.listen(PORT, () => console.log('Server running on http;//localhost:${PORT}'));
+    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 }).catch((err) => console.error('MongoDB connection error:', err));
