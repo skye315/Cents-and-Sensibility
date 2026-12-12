@@ -1,5 +1,6 @@
 {
     "rewrites": [
+        { "source": "/api/:path*", "destination": "https://cents-and-sensibility-a600.onrender.com/api/:path*" },
         { "source": "/(.*)", "destination": "/index.html" }
     ]
 }
